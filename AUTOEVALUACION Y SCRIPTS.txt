@@ -1,0 +1,69 @@
+AUTOEVALUACION: 10/10
+
+
+
+
+CREATE DATABASE InventarioPOE;
+GO
+
+USE InventarioPOE;
+GO
+
+-- Crear tabla Usuarios
+CREATE TABLE Usuarios (
+    IdUsuario INT IDENTITY(1,1) PRIMARY KEY,
+    Usuario NVARCHAR(50) NOT NULL UNIQUE,
+    ClaveHash VARCHAR(64) NOT NULL
+);
+GO
+
+INSERT INTO Usuarios (Usuario, ClaveHash)
+VALUES ('admin', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', 'admin123'), 2));
+GO
+
+-- Crear tabla Productos
+CREATE TABLE Productos (
+    IdProducto INT IDENTITY(1,1) PRIMARY KEY,
+    Codigo NVARCHAR(20) NOT NULL UNIQUE,
+    Nombre NVARCHAR(100) NOT NULL,
+    Categoria NVARCHAR(50) NOT NULL,
+    PrecioUnitario DECIMAL(10,2) NOT NULL,
+    Cantidad INT NOT NULL,
+    StockMinimo INT NOT NULL,
+    FechaRegistro DATETIME NOT NULL DEFAULT(GETDATE())
+);
+GO
+
+
+CREATE TABLE Usuarios (
+    IdUsuario INT IDENTITY(1,1) PRIMARY KEY,
+    Usuario NVARCHAR(50) NOT NULL UNIQUE,
+    ClaveHash VARBINARY(32) NOT NULL
+);
+GO
+
+--TUVE PROBLEMAS Y USE OTROS SCRIPTS--
+SELECT Usuario, ClaveHash FROM Usuarios;
+
+
+USE InventarioPOE;
+GO
+
+DELETE FROM Usuarios;
+GO
+
+USE InventarioPOE;
+GO
+
+INSERT INTO Usuarios (Usuario, ClaveHash)
+VALUES (N'admin', HASHBYTES('SHA2_256', N'admin123'));
+GO
+
+USE InventarioPOE;
+GO
+
+SELECT COUNT(1) AS Coincide
+FROM Usuarios
+WHERE Usuario = N'admin'
+  AND ClaveHash = HASHBYTES('SHA2_256', N'admin123');
+
